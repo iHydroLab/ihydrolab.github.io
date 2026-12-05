@@ -1,16 +1,16 @@
-# - title: "Fall 2025 RDA Project Meeting"
-#   date: "2025-11-03"
-#   location: "Lubbock, Texas"
-#   image: "/images/hero/4276_v02.jpg"
-#   description: "Water, Impact, and Sustainability Estimator (WISE) for Predicting and Adapting to Drought and Flood Risks in Crop Cultivation Under Climate Change"
-#   read_more: "/team/"
+- title: "Fall 2025 RDA Project Meeting"
+  date: "2025-11-03"
+  location: "Lubbock, Texas"
+  image: "/images/hero/4276_v02.jpg"
+  description: "Water, Impact, and Sustainability Estimator (WISE) for Predicting and Adapting to Drought and Flood Risks in Crop Cultivation Under Climate Change"
+  read_more: "/team/"
 
-# - title: "Korea University Visit"
-#   date: "2026-01-21"
-#   location: "Lubbock, Texas"
-#   image: "/images/hero/20260121_v02.jpg"
-#   description: "Meeting with Korea University students and faculty to discuss research collaborations and future projects"
-#   # read_more: "/research/" 
+- title: "Korea University Visit"
+  date: "2026-01-21"
+  location: "Lubbock, Texas"
+  image: "/images/hero/20260121_v02.jpg"
+  description: "Meeting with Korea University students and faculty to discuss research collaborations and future projects"
+  # read_more: "/research/" 
 
 - title: "TxPWC Mid-Year Review Members Meeting"
   date: "2026-01-08"
@@ -96,6 +96,7 @@
   date: "2027-01-06 ~ 2027-01-07"
   location: "Lubbock, Texas"
   image: "/images/hero/2027_txpwc.jpeg"
+  website_url: "https://www.eventbrite.com/e/txpwc-mid-year-review-member-meeting-tickets-1974456972957?aff=oddtdtcreator&keep_tld=true"   # adds an event-website button
   upcoming: true
 
 - title: "SWAT 2027 Conference"
@@ -103,6 +104,7 @@
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_keynote.jpg"
   description: "Keynote presentation"
+  website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html" 
   upcoming: true
 
 - title: "SWAT 2027 Conference"
@@ -110,4 +112,5 @@
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_workshop.png"
   description: "Workshop on SWAT+gwflow"
+  website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html"
   upcoming: true

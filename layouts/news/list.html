@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $all := hugo.Data.en.hero_slides }}
+
+{{/* Group slides that share a title and date into one event with several photos. */}}
+{{ $upEvents := slice }}
+{{ $pastEvents := slice }}
+{{ $seen := slice }}
+{{ range sort $all "date" "desc" }}
+  {{ $k := printf "%s|%s" .date .title }}
+  {{ if not (in $seen $k) }}
+    {{ $seen = $seen | append $k }}
+    {{ $e := dict "title" .title "date" .date "location" .location "description" .description "upcoming" .upcoming }}
+    {{ if .upcoming }}{{ $upEvents = $upEvents | append $e }}{{ else }}{{ $pastEvents = $pastEvents | append $e }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $upEvents = sort $upEvents "date" "asc" }}
+
+<section class="border-b border-border-primary dark:border-border-primary">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 pt-24">
+    <h1 class="text-4xl sm:text-5xl font-bold font-heading text-text-primary dark:text-text-primary">{{ .Title }}</h1>
+  </div>
+</section>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+  {{ if $upEvents }}
+  <h2 class="text-2xl font-semibold mt-10" style="color: #ff2d95;">Upcoming</h2>
+  {{ range $upEvents }}{{ partial "event-card.html" (dict "event" . "all" $all) }}{{ end }}
+  {{ end }}
+
+  <h2 class="text-2xl font-semibold mt-10 text-text-primary dark:text-text-primary">Past events</h2>
+  {{ range $pastEvents }}{{ partial "event-card.html" (dict "event" . "all" $all) }}{{ end }}
+</div>
+{{ end }}

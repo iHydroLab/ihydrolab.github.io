@@ -1,25 +1,22 @@
-{{ $lang := .Site.Language.Lang }}
-{{ $slides := index hugo.Data $lang "hero_slides" }}
-{{ if not $slides }}{{ $slides = index hugo.Data "en" "hero_slides" }}{{ end }}
-{{ $up := slice }}
-{{ range $slides }}{{ if .upcoming }}{{ $up = $up | append . }}{{ end }}{{ end }}
-{{ $up = sort $up "date" "asc" }}
+{{ $all := hugo.Data.en.hero_slides }}
+{{ $events := slice }}
+{{ $seen := slice }}
+{{ range sort $all "date" "asc" }}
+  {{ if .upcoming }}
+    {{ $k := printf "%s|%s" .date .title }}
+    {{ if not (in $seen $k) }}
+      {{ $seen = $seen | append $k }}
+      {{ $events = $events | append (dict "title" .title "date" .date "location" .location "description" .description "upcoming" true) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 
-{{ if gt (len $up) 0 }}
+{{ if $events }}
 <section id="upcoming-events" style="scroll-margin-top: 5rem; padding: 4rem 1rem;">
   <div class="max-w-4xl mx-auto">
-    <h2 class="text-3xl font-semibold mb-8" style="color: #ff2d95;">Upcoming Events</h2>
-    {{ range $up }}
-    <article style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; padding: 1.25rem; border-radius: 1rem; border: 2px solid #ff2d95; background: rgba(255,45,149,0.05);">
-      {{ if .image }}<img src="{{ .image }}" alt="{{ .title }}" style="width: 16rem; max-width: 100%; border-radius: 0.75rem; object-fit: cover;">{{ end }}
-      <div style="flex: 1; min-width: 14rem;">
-        <h3 class="text-2xl font-bold">{{ .title }}</h3>
-        <p class="opacity-80 mt-1">{{ if .date }}🗓️ {{ .date }}{{ end }}{{ if and .date .location }} &nbsp;•&nbsp; {{ end }}{{ if .location }}📍 {{ .location }}{{ end }}</p>
-        {{ if .description }}<p class="mt-3">{{ .description }}</p>{{ end }}
-        {{ if .read_more }}<a href="{{ .read_more }}" class="inline-block mt-4 px-4 py-2 rounded-lg font-semibold" style="border: 1px solid #ff2d95; color: #ff2d95;">Details</a>{{ end }}
-      </div>
-    </article>
-    {{ end }}
+    <h2 class="text-3xl font-semibold mb-4" style="color: #ff2d95;">Upcoming Events</h2>
+    {{ range $events }}{{ partial "event-card.html" (dict "event" . "all" $all) }}{{ end }}
+    <p class="mt-6"><a href="/news/" class="underline opacity-80">All news &amp; events &rarr;</a></p>
   </div>
 </section>
 {{ end }}
