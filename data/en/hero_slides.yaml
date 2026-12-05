@@ -72,6 +72,30 @@
   image: "/images/hero/20260515_enhanced.png"
   description: "We welcomed new PhD student David Serrano!"
 
+- title: "2026 SWAT Conference"
+  date: "2026-06-15 - 2026-06-19"
+  location: "Thessaloniki, Greece"
+  image: "/images/hero/2026_SWAT_greece04.jpg"
+  website_url: "https://swat.tamu.edu/conferences/2026-greece/"
+
+- title: "2026 SWAT Conference"
+  date: "2026-06-15 - 2026-06-19"
+  location: "Thessaloniki, Greece"
+  image: "/images/hero/2026_swat_greece03.jpeg"
+  website_url: "https://swat.tamu.edu/conferences/2026-greece/"
+
+- title: "2026 SWAT Conference"
+  date: "2026-06-15 - 2026-06-19"
+  location: "Thessaloniki, Greece"
+  image: "/images/hero/2026_swat_greece02.jpeg"
+  website_url: "https://swat.tamu.edu/conferences/2026-greece/"
+
+- title: "2026 SWAT Conference"
+  date: "2026-06-15 - 2026-06-19"
+  location: "Thessaloniki, Greece"
+  image: "/images/hero/2026_swat_greece01.jpeg"
+  website_url: "https://swat.tamu.edu/conferences/2026-greece/"
+
 - title: "TxPWC Annual members Meeting"
   date: "2026-08-11"
   location: "Midland, Texas"
