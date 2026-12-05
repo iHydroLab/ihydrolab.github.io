@@ -116,6 +116,17 @@
 
 # PLACEHOLDER upcoming event: edit title/date/location/description/image, or delete.
 # `upcoming: true` puts it in the pink left-hand dots and the "Coming Events" section.
+
+- title: "Water Special Issue"
+  date: "Due: 2027-03-20"
+  # location: "Lubbock, Texas"
+  image: "/images/hero/special_issue.png"
+  website_url: "https://www.mdpi.com/journal/water/special_issues/9U1DGD4N19"
+  description: "Integrated Hydrologic Modeling and Data-Driven Decision Support"
+  # adds an event-website button
+  upcoming: true
+
+
 - title: "2027 TxPWC Mid-Year Review Members Meeting"
   date: "2027-01-06 ~ 2027-01-07"
   location: "Lubbock, Texas"
