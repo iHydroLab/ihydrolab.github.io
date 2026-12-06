@@ -51,11 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
     startAutoSlide();
   }
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = false;
-  if (reduceMotion) {
-    slides.forEach(function (slide) { slide.style.transition = 'none'; });
-  }
 
   function startAutoSlide() {
     clearTimeout(intervalId);
