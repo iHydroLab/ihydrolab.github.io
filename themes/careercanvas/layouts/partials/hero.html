@@ -53,22 +53,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = false;
+  if (reduceMotion) {
+    slides.forEach(function (slide) { slide.style.transition = 'none'; });
+  }
 
   function startAutoSlide() {
     clearTimeout(intervalId);
-    if (paused || reduceMotion) return;
+    if (paused) return;
     intervalId = setTimeout(nextSlide, delayFor(currentIndex));
   }
 
   function pauseSlider() { paused = true; clearTimeout(intervalId); }
   function resumeSlider() { paused = false; startAutoSlide(); }
 
-  // Pause while the pointer is over the slider or something inside it has keyboard focus,
-  // so a caption can be read; on a touch screen, pause for a few seconds after a tap.
+  // Pause only while a real mouse pointer is over the slider or the keyboard focus is inside it,
+  // so a caption can be read. Touch taps and mouse-clicked dots must not leave it paused.
   let touchTimer;
-  slider.addEventListener('mouseenter', pauseSlider);
-  slider.addEventListener('mouseleave', resumeSlider);
-  slider.addEventListener('focusin', pauseSlider);
+  slider.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pauseSlider(); });
+  slider.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') resumeSlider(); });
+  slider.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) pauseSlider(); });
   slider.addEventListener('focusout', resumeSlider);
   slider.addEventListener('touchstart', function () {
     pauseSlider();
