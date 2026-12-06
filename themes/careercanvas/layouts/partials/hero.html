@@ -261,10 +261,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
           <div class="relative overflow-hidden rounded-2xl shadow-2xl" style="height: 420px;">
             {{ range $index, $slide := $slides }}
-            <div class="hero-slide absolute inset-0" data-upcoming="{{ if $slide.upcoming }}true{{ else }}false{{ end }}" style="opacity: {{ if eq $index 0 }}1{{ else }}0{{ end }}; transition: opacity 1.2s ease-in-out;">
+            <div class="hero-slide absolute inset-0" data-upcoming="{{ if $slide.upcoming }}true{{ else }}false{{ end }}" style="opacity: {{ if eq $index 0 }}1{{ else }}0{{ end }}; transition: opacity 1.2s ease-in-out;{{ if $slide.flyer }} display: flex; flex-direction: column;{{ end }}">
+              {{ if $slide.flyer }}
+              {{/* Flyer: show the whole image on a blurred copy of itself; the caption sits below it, not over it. */}}
+              <div style="position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: #111;">
+                <img src="{{ $slide.image }}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(22px) brightness(0.55); transform: scale(1.15);">
+                <img src="{{ $slide.image }}" alt="{{ $slide.title }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
+              </div>
+              {{ else }}
               <img src="{{ $slide.image }}" class="absolute inset-0 w-full h-full object-cover" alt="{{ $slide.title }}">
-              
-              <div class="absolute inset-x-0 bottom-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));">
+              {{ end }}
+
+              <div class="{{ if $slide.flyer }}relative{{ else }}absolute inset-x-0 bottom-0{{ end }} p-3 text-white" style="{{ if $slide.flyer }}flex: none; background: rgba(0,0,0,0.85);{{ else }}background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));{{ end }}">
                 {{ $hasReadMore := or $slide.website_url $slide.read_more }}
 
                 <div style="margin-left: auto; width: min(36rem, 100%);">

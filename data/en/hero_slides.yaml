@@ -138,6 +138,7 @@
   date: "2027-01-04 - 2027-01-08"
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_keynote.jpg"
+  flyer: true   # show the whole image (no cropping), caption below
   description: "Keynote presentation"
   website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html" 
   upcoming: true
@@ -146,6 +147,7 @@
   date: "2027-01-04 - 2027-01-08"
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_workshop.png"
+  flyer: true   # show the whole image (no cropping), caption below
   description: "Workshop on SWAT+gwflow"
   website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html"
   upcoming: true
