@@ -482,6 +482,7 @@ function initSectionBackgroundAnimations(sectionSelector, options = {}) {
 
 // Performance optimizations
 document.addEventListener('visibilitychange', function() {
+    if (typeof gsap === 'undefined') return;
     if (document.hidden) {
         gsap.globalTimeline.pause();
     } else {

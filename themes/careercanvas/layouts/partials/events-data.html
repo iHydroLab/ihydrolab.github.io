@@ -1,0 +1,39 @@
+{{/*
+  Reads data/<lang>/hero_slides.yaml and adds what the templates need:
+    date        start date as YYYY-MM-DD (used for sorting and for grouping photos of one event)
+    end         optional last day
+    date_label  display text, e.g. "Jan 4–8, 2027" or "Due: Mar 20, 2027"
+    upcoming    true until the end of the event's last day (decided when the site is built)
+  In the YAML, write `date: "2027-01-04"` and, for a multi-day event, `end: "2027-01-08"`.
+*/}}
+{{ $lang := site.Language.Lang }}
+{{ $raw := index hugo.Data $lang "hero_slides" }}
+{{ if not $raw }}{{ $raw = index hugo.Data "en" "hero_slides" }}{{ end }}
+{{ $today := now.Format "2006-01-02" }}
+{{ $out := slice }}
+{{ range $raw }}
+  {{ $s := time.AsTime .date }}
+  {{ $startISO := $s.Format "2006-01-02" }}
+  {{ $endISO := $startISO }}
+  {{ $label := $s.Format "Jan 2, 2006" }}
+  {{ if .end }}
+    {{ $e := time.AsTime .end }}
+    {{ $endISO = $e.Format "2006-01-02" }}
+    {{ if ne $endISO $startISO }}
+      {{ if and (eq $s.Year $e.Year) (eq $s.Month $e.Month) }}
+        {{ $label = printf "%s–%d, %d" ($s.Format "Jan 2") $e.Day $s.Year }}
+      {{ else if eq $s.Year $e.Year }}
+        {{ $label = printf "%s – %s" ($s.Format "Jan 2") ($e.Format "Jan 2, 2006") }}
+      {{ else }}
+        {{ $label = printf "%s – %s" ($s.Format "Jan 2, 2006") ($e.Format "Jan 2, 2006") }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with .date_prefix }}{{ $label = printf "%s: %s" . $label }}{{ end }}
+  {{ $out = $out | append (dict
+      "title" .title "date" $startISO "end" $endISO "date_label" $label
+      "upcoming" (ge $endISO $today)
+      "location" .location "description" .description "image" .image
+      "website_url" .website_url "read_more" .read_more "flyer" .flyer "backdrop" .backdrop) }}
+{{ end }}
+{{ return $out }}

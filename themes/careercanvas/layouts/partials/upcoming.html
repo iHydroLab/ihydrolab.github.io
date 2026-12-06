@@ -1,4 +1,4 @@
-{{ $all := hugo.Data.en.hero_slides }}
+{{ $all := partial "events-data.html" . }}
 {{ $events := slice }}
 {{ $seen := slice }}
 {{ range sort $all "date" "asc" }}
@@ -6,7 +6,7 @@
     {{ $k := printf "%s|%s" .date .title }}
     {{ if not (in $seen $k) }}
       {{ $seen = $seen | append $k }}
-      {{ $events = $events | append (dict "title" .title "date" .date "location" .location "description" .description "upcoming" true) }}
+      {{ $events = $events | append (dict "title" .title "date" .date "date_label" .date_label "location" .location "description" .description "upcoming" true) }}
     {{ end }}
   {{ end }}
 {{ end }}

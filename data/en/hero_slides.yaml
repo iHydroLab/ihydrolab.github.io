@@ -1,3 +1,11 @@
+# One entry per photo. Slides with the same title and date count as one event.
+#   date:         "2027-01-04"   first day (YYYY-MM-DD, in quotes)
+#   end:          "2027-01-08"   last day, for multi-day events (optional)
+#   date_prefix:  "Due"          shown before the date, e.g. "Due: Mar 20, 2027" (optional)
+# Whether an event is upcoming is automatic: it is upcoming until the end of its last day
+# (checked when the site is built; a daily rebuild keeps it current).
+# Other optional fields: location, description, website_url, read_more, flyer: true.
+
 - title: "Fall 2025 RDA Project Meeting"
   date: "2025-11-03"
   location: "Lubbock, Texas"
@@ -73,25 +81,29 @@
   description: "We welcomed new PhD student David Serrano!"
 
 - title: "2026 SWAT Conference"
-  date: "2026-06-15 - 2026-06-19"
+  date: "2026-06-15"
+  end: "2026-06-19"
   location: "Thessaloniki, Greece"
   image: "/images/hero/2026_SWAT_greece04.jpg"
   website_url: "https://swat.tamu.edu/conferences/2026-greece/"
 
 - title: "2026 SWAT Conference"
-  date: "2026-06-15 - 2026-06-19"
+  date: "2026-06-15"
+  end: "2026-06-19"
   location: "Thessaloniki, Greece"
   image: "/images/hero/2026_swat_greece03.jpeg"
   website_url: "https://swat.tamu.edu/conferences/2026-greece/"
 
 - title: "2026 SWAT Conference"
-  date: "2026-06-15 - 2026-06-19"
+  date: "2026-06-15"
+  end: "2026-06-19"
   location: "Thessaloniki, Greece"
   image: "/images/hero/2026_swat_greece02.jpeg"
   website_url: "https://swat.tamu.edu/conferences/2026-greece/"
 
 - title: "2026 SWAT Conference"
-  date: "2026-06-15 - 2026-06-19"
+  date: "2026-06-15"
+  end: "2026-06-19"
   location: "Thessaloniki, Greece"
   image: "/images/hero/2026_swat_greece01.jpeg"
   website_url: "https://swat.tamu.edu/conferences/2026-greece/"
@@ -114,40 +126,41 @@
   image: "/images/hero/20260811_150821.jpg"
   description: "Texas Produced Water Consortium Annual Membership Conference"
 
-# PLACEHOLDER upcoming event: edit title/date/location/description/image, or delete.
-# `upcoming: true` puts it in the pink left-hand dots and the "Coming Events" section.
 
 - title: "Water Special Issue"
-  date: "Due: 2027-03-20"
+  date: "2027-03-20"
+  date_prefix: "Due"
   # location: "Lubbock, Texas"
   image: "/images/hero/special_issue.png"
+  flyer: true
   website_url: "https://www.mdpi.com/journal/water/special_issues/9U1DGD4N19"
   description: "Integrated Hydrologic Modeling and Data-Driven Decision Support"
   # adds an event-website button
-  upcoming: true
 
 
 - title: "2027 TxPWC Mid-Year Review Members Meeting"
-  date: "2027-01-06 ~ 2027-01-07"
+  date: "2027-01-06"
+  end: "2027-01-07"
   location: "Lubbock, Texas"
   image: "/images/hero/2027_txpwc.jpeg"
+  flyer: true   # show the whole image (no cropping), caption below
   website_url: "https://www.eventbrite.com/e/txpwc-mid-year-review-member-meeting-tickets-1974456972957?aff=oddtdtcreator&keep_tld=true"   # adds an event-website button
-  upcoming: true
 
 - title: "SWAT 2027 Conference"
-  date: "2027-01-04 - 2027-01-08"
+  date: "2027-01-04"
+  end: "2027-01-08"
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_keynote.jpg"
   flyer: true   # show the whole image (no cropping), caption below
   description: "Keynote presentation"
   website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html" 
-  upcoming: true
 
 - title: "SWAT 2027 Conference"
-  date: "2027-01-04 - 2027-01-08"
+  date: "2027-01-04"
+  end: "2027-01-08"
   location: "NIT Warangal, India"
   image: "/images/hero/2027_SWAT_india_workshop.png"
   flyer: true   # show the whole image (no cropping), caption below
+  backdrop: "#2a3f8f"   # optional: colored backdrop instead of the blurred copy (useful for white flyers)
   description: "Workshop on SWAT+gwflow"
   website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html"
-  upcoming: true

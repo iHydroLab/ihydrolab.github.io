@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $all := hugo.Data.en.hero_slides }}
+{{ $all := partial "events-data.html" . }}
 
 {{/* Group slides that share a title and date into one event with several photos. */}}
 {{ $upEvents := slice }}
@@ -9,7 +9,7 @@
   {{ $k := printf "%s|%s" .date .title }}
   {{ if not (in $seen $k) }}
     {{ $seen = $seen | append $k }}
-    {{ $e := dict "title" .title "date" .date "location" .location "description" .description "upcoming" .upcoming }}
+    {{ $e := dict "title" .title "date" .date "date_label" .date_label "location" .location "description" .description "upcoming" .upcoming }}
     {{ if .upcoming }}{{ $upEvents = $upEvents | append $e }}{{ else }}{{ $pastEvents = $pastEvents | append $e }}{{ end }}
   {{ end }}
 {{ end }}
