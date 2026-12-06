@@ -12,7 +12,12 @@ document.addEventListener('DOMContentLoaded', function () {
     currentIndex = index;
 
     slides.forEach((slide, i) => {
-      slide.style.opacity = (i === index) ? '1' : '0';
+      const active = (i === index);
+      slide.style.opacity = active ? '1' : '0';
+      // Slides are stacked; hidden ones must not catch clicks or keyboard focus,
+      // otherwise the slide on top (the last one) gets every click on the buttons.
+      slide.style.pointerEvents = active ? 'auto' : 'none';
+      slide.inert = !active;
     });
 
     dots.forEach((dot, i) => {
@@ -46,10 +51,30 @@ document.addEventListener('DOMContentLoaded', function () {
     startAutoSlide();
   }
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = false;
+
   function startAutoSlide() {
     clearTimeout(intervalId);
+    if (paused || reduceMotion) return;
     intervalId = setTimeout(nextSlide, delayFor(currentIndex));
   }
+
+  function pauseSlider() { paused = true; clearTimeout(intervalId); }
+  function resumeSlider() { paused = false; startAutoSlide(); }
+
+  // Pause while the pointer is over the slider or something inside it has keyboard focus,
+  // so a caption can be read; on a touch screen, pause for a few seconds after a tap.
+  let touchTimer;
+  slider.addEventListener('mouseenter', pauseSlider);
+  slider.addEventListener('mouseleave', resumeSlider);
+  slider.addEventListener('focusin', pauseSlider);
+  slider.addEventListener('focusout', resumeSlider);
+  slider.addEventListener('touchstart', function () {
+    pauseSlider();
+    clearTimeout(touchTimer);
+    touchTimer = setTimeout(resumeSlider, 8000);
+  }, { passive: true });
 
   function resetAutoSlide() {
     startAutoSlide();
@@ -219,6 +244,16 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+<style>
+  /* Visible keyboard focus on the slider controls */
+  #heroSlider .hero-dot:focus-visible,
+  #heroSlider a:focus-visible,
+  #upcomingLabel:focus-visible {
+    outline: 3px solid #ff2d95;
+    outline-offset: 3px;
+  }
+</style>
 
 <section id="home" class="flex items-center justify-center gradient-bg relative overflow-hidden hero-section">
   <div id="particles-js" class="absolute inset-0 z-0"></div>
@@ -411,6 +446,8 @@ document.addEventListener('DOMContentLoaded', function () {
               {{ .Site.Params.hero_secondary_button_label }}
             </a>
           {{ end }}
+
+          
         </div>
 
       </div>
