@@ -23,7 +23,7 @@ principal_investigator:
     - "Decision-Support Tools and Interactive Dashboards for Water Management"
 
   email: "seonggyu.park@ttu.edu"
-  resume_url: "https://spark-hydro.github.io/spark-cv"
+  resume_url: "https://ihydrolab.github.io/spark-cv"
   github: "https://github.com/spark-hydro"
   # twitter: "https://twitter.com/yikeshen"
   linkedin: "https://www.linkedin.com/in/spark-hydro/"
