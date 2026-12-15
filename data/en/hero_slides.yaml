@@ -164,3 +164,21 @@
   backdrop: "#2a3f8f"   # optional: colored backdrop instead of the blurred copy (useful for white flyers)
   description: "Workshop on SWAT+gwflow"
   website_url: "https://cms.nitw.ac.in/conference/swat2027/index.html"
+
+- title: "AGU26 Annual Meeting"
+  date: "2026-12-07"
+  end: "2026-12-11"
+  location: "San Francisco, California"
+  image: "/images/agu26/poster.jpg"
+  description: "Poster presentation on why hydrological models fail"
+  website_url: "https://www.agu.org/annual-meeting"
+
+- title: "AGU26 Annual Meeting"
+  date: "2026-12-07"
+  end: "2026-12-11"
+  location: "San Francisco, California"
+  image: "/images/agu26/visitors.jpg"
+  flyer: true   # show the whole image (no cropping), caption below
+  backdrop: "#1D3E49"
+  description: "Colleagues and visitors who stopped by the poster"
+  website_url: "https://www.agu.org/annual-meeting"
